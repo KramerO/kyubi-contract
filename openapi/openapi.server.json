@@ -304,6 +304,51 @@
         "title": "CatalogOutput",
         "type": "object"
       },
+      "CatalogResult": {
+        "additionalProperties": false,
+        "properties": {
+          "facets": {
+            "additionalProperties": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "title": "Facets",
+            "type": "object"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "facets"
+        ],
+        "title": "CatalogResult",
+        "type": "object"
+      },
       "ChangesetResult": {
         "description": "Ergebnis einer Folge von Operationen.",
         "properties": {
@@ -381,6 +426,48 @@
         "title": "ChatRequest",
         "type": "object"
       },
+      "ClassificationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "title": "Level",
+            "type": "string"
+          },
+          "object_id": {
+            "title": "Object Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object_id",
+          "level"
+        ],
+        "title": "ClassificationResult",
+        "type": "object"
+      },
+      "ClassificationsResult": {
+        "additionalProperties": false,
+        "properties": {
+          "classifications": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Classifications",
+            "type": "array"
+          },
+          "object_id": {
+            "title": "Object Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object_id",
+          "classifications"
+        ],
+        "title": "ClassificationsResult",
+        "type": "object"
+      },
       "ComponentLogs": {
         "additionalProperties": false,
         "properties": {
@@ -426,6 +513,39 @@
           "url"
         ],
         "title": "Connect",
+        "type": "object"
+      },
+      "ConsistencyResult": {
+        "additionalProperties": false,
+        "properties": {
+          "issues": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "orphan_count": {
+            "title": "Orphan Count",
+            "type": "integer"
+          },
+          "total_issues": {
+            "title": "Total Issues",
+            "type": "integer"
+          },
+          "total_nodes": {
+            "title": "Total Nodes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_nodes",
+          "orphan_count",
+          "total_issues",
+          "issues"
+        ],
+        "title": "ConsistencyResult",
         "type": "object"
       },
       "DbtExportResult": {
@@ -816,6 +936,132 @@
         "title": "FilesListing",
         "type": "object"
       },
+      "GlossarySearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "terms": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "terms"
+        ],
+        "title": "GlossarySearchResult",
+        "type": "object"
+      },
+      "GlossaryTermResult": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "additionalProperties": true,
+            "title": "Term",
+            "type": "object"
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "title": "GlossaryTermResult",
+        "type": "object"
+      },
+      "GlossaryTreeResult": {
+        "additionalProperties": false,
+        "properties": {
+          "tree": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              }
+            ],
+            "title": "Tree"
+          }
+        },
+        "required": [
+          "tree"
+        ],
+        "title": "GlossaryTreeResult",
+        "type": "object"
+      },
+      "GovernanceSummaryResult": {
+        "additionalProperties": false,
+        "properties": {
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Status",
+            "type": "object"
+          },
+          "terms_with_owner": {
+            "title": "Terms With Owner",
+            "type": "integer"
+          },
+          "terms_with_steward": {
+            "title": "Terms With Steward",
+            "type": "integer"
+          },
+          "total_terms": {
+            "title": "Total Terms",
+            "type": "integer"
+          },
+          "transitions": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Transitions",
+            "type": "object"
+          }
+        },
+        "required": [
+          "transitions",
+          "by_status",
+          "total_terms",
+          "terms_with_owner",
+          "terms_with_steward"
+        ],
+        "title": "GovernanceSummaryResult",
+        "type": "object"
+      },
+      "GovernanceTransitionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "new_status": {
+            "title": "New Status",
+            "type": "string"
+          },
+          "object_id": {
+            "title": "Object Id",
+            "type": "string"
+          },
+          "old_status": {
+            "title": "Old Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object_id",
+          "old_status",
+          "new_status"
+        ],
+        "title": "GovernanceTransitionResult",
+        "type": "object"
+      },
       "GraphEdge": {
         "additionalProperties": false,
         "properties": {
@@ -1122,6 +1368,72 @@
         "title": "GraphNode",
         "type": "object"
       },
+      "GraphResult": {
+        "additionalProperties": false,
+        "properties": {
+          "depth": {
+            "title": "Depth",
+            "type": "integer"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "lineage": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Lineage",
+            "type": "array"
+          },
+          "lineage_count": {
+            "title": "Lineage Count",
+            "type": "integer"
+          },
+          "node_count": {
+            "title": "Node Count",
+            "type": "integer"
+          },
+          "nodes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "relationship_count": {
+            "title": "Relationship Count",
+            "type": "integer"
+          },
+          "relationships": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Relationships",
+            "type": "array"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "direction",
+          "depth",
+          "nodes",
+          "relationships",
+          "lineage",
+          "node_count",
+          "relationship_count",
+          "lineage_count"
+        ],
+        "title": "GraphResult",
+        "type": "object"
+      },
       "GraphView": {
         "additionalProperties": false,
         "properties": {
@@ -1295,6 +1607,77 @@
           "project"
         ],
         "title": "Health",
+        "type": "object"
+      },
+      "IdResult": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "IdResult",
+        "type": "object"
+      },
+      "ImpactResult": {
+        "additionalProperties": false,
+        "properties": {
+          "affected": {
+            "additionalProperties": true,
+            "title": "Affected",
+            "type": "object"
+          },
+          "depth": {
+            "title": "Depth",
+            "type": "integer"
+          },
+          "direct": {
+            "additionalProperties": true,
+            "title": "Direct",
+            "type": "object"
+          },
+          "impact": {
+            "additionalProperties": true,
+            "title": "Impact",
+            "type": "object"
+          },
+          "semantic_impacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Semantic Impacts",
+            "type": "array"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "transitive": {
+            "additionalProperties": true,
+            "title": "Transitive",
+            "type": "object"
+          }
+        },
+        "required": [
+          "source",
+          "depth",
+          "impact",
+          "direct",
+          "transitive",
+          "semantic_impacts",
+          "affected",
+          "summary"
+        ],
+        "title": "ImpactResult",
         "type": "object"
       },
       "InstanceDetail": {
@@ -2002,6 +2385,135 @@
           "valid"
         ],
         "title": "LicenseInfo",
+        "type": "object"
+      },
+      "LineageResult": {
+        "additionalProperties": false,
+        "properties": {
+          "business": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business"
+          },
+          "business_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Context"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "lineage": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lineage"
+          },
+          "link_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Count"
+          },
+          "node_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Count"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
+          "nodes": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodes"
+          },
+          "perspective": {
+            "title": "Perspective",
+            "type": "string"
+          },
+          "technical": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Technical"
+          }
+        },
+        "required": [
+          "perspective",
+          "direction"
+        ],
+        "title": "LineageResult",
         "type": "object"
       },
       "Login": {
@@ -3071,6 +3583,112 @@
           }
         },
         "title": "Push",
+        "type": "object"
+      },
+      "QualityRulesResult": {
+        "additionalProperties": false,
+        "properties": {
+          "rules": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rules"
+        ],
+        "title": "QualityRulesResult",
+        "type": "object"
+      },
+      "QualityRunResult": {
+        "additionalProperties": false,
+        "properties": {
+          "assessments": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Assessments",
+            "type": "array"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          }
+        },
+        "required": [
+          "assessments",
+          "summary"
+        ],
+        "title": "QualityRunResult",
+        "type": "object"
+      },
+      "QualitySummaryResult": {
+        "additionalProperties": false,
+        "properties": {
+          "by_category": {
+            "additionalProperties": true,
+            "title": "By Category",
+            "type": "object"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "indicators": {
+            "additionalProperties": true,
+            "title": "Indicators",
+            "type": "object"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "total_checks": {
+            "title": "Total Checks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "score",
+          "total_checks",
+          "passed",
+          "failed",
+          "by_category",
+          "indicators"
+        ],
+        "title": "QualitySummaryResult",
+        "type": "object"
+      },
+      "RelationshipsResult": {
+        "additionalProperties": false,
+        "properties": {
+          "object_id": {
+            "title": "Object Id",
+            "type": "string"
+          },
+          "relationships": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Relationships",
+            "type": "array"
+          }
+        },
+        "required": [
+          "relationships",
+          "object_id"
+        ],
+        "title": "RelationshipsResult",
         "type": "object"
       },
       "RemoteConnected": {
@@ -4693,6 +5311,954 @@
           }
         },
         "summary": "Preview"
+      }
+    },
+    "/api/metahub/catalog": {
+      "get": {
+        "description": "Enterprise Data Catalog: facettierte Suche (D-255).",
+        "operationId": "catalog_api_metahub_catalog_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "domain",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Domain"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Catalog"
+      }
+    },
+    "/api/metahub/classifications": {
+      "get": {
+        "description": "Klassifizierungen eines Objekts (object_id als Query-Parameter).",
+        "operationId": "classifications_api_metahub_classifications_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "object_id",
+            "required": true,
+            "schema": {
+              "title": "Object Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassificationsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Classifications"
+      },
+      "post": {
+        "description": "Klassifizierung setzen.",
+        "operationId": "set_classification_api_metahub_classifications_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassificationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Classification"
+      }
+    },
+    "/api/metahub/glossary": {
+      "get": {
+        "description": "Business Terms suchen (D-255).",
+        "operationId": "glossary_search_api_metahub_glossary_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "domain",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Domain"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossarySearchResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Glossary Search"
+      },
+      "post": {
+        "description": "Business Term anlegen/aktualisieren (D-255).",
+        "operationId": "glossary_set_api_metahub_glossary_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Glossary Set"
+      }
+    },
+    "/api/metahub/glossary/link": {
+      "post": {
+        "description": "Business Term mit technischem Objekt verknüpfen.",
+        "operationId": "glossary_link_api_metahub_glossary_link_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Glossary Link"
+      }
+    },
+    "/api/metahub/glossary/tree": {
+      "get": {
+        "description": "Glossary-Hierarchiebaum (D-255).",
+        "operationId": "glossary_tree_api_metahub_glossary_tree_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "root_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Root Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossaryTreeResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Glossary Tree"
+      }
+    },
+    "/api/metahub/glossary/{term_id}": {
+      "get": {
+        "description": "Einzelnen Business Term laden (D-255).",
+        "operationId": "glossary_term_api_metahub_glossary__term_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "term_id",
+            "required": true,
+            "schema": {
+              "title": "Term Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossaryTermResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Glossary Term"
+      }
+    },
+    "/api/metahub/governance/summary": {
+      "get": {
+        "description": "Governance-Übersicht.",
+        "operationId": "governance_summary_api_metahub_governance_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GovernanceSummaryResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Governance Summary"
+      }
+    },
+    "/api/metahub/governance/transition": {
+      "post": {
+        "description": "Status-Übergang (D-255).",
+        "operationId": "governance_transition_api_metahub_governance_transition_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GovernanceTransitionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Governance Transition"
+      }
+    },
+    "/api/metahub/graph/consistency": {
+      "get": {
+        "description": "Konsistenzprüfungen.",
+        "operationId": "graph_consistency_api_metahub_graph_consistency_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsistencyResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Graph Consistency"
+      }
+    },
+    "/api/metahub/graph/traverse": {
+      "get": {
+        "description": "Knowledge Graph traversieren (D-255).",
+        "operationId": "graph_traverse_api_metahub_graph_traverse_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "node",
+            "required": true,
+            "schema": {
+              "title": "Node",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "required": false,
+            "schema": {
+              "default": "both",
+              "title": "Direction",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "title": "Depth",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Graph Traverse"
+      }
+    },
+    "/api/metahub/impact": {
+      "get": {
+        "description": "Wirkungsanalyse (D-255).",
+        "operationId": "impact_api_metahub_impact_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "title": "Depth",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_upstream",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Include Upstream",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_downstream",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Include Downstream",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Impact"
+      }
+    },
+    "/api/metahub/lineage": {
+      "get": {
+        "description": "Business + Technical Lineage (D-255).",
+        "operationId": "lineage_api_metahub_lineage_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "node_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "term_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Term Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "field",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Field"
+            }
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "required": false,
+            "schema": {
+              "default": "downstream",
+              "title": "Direction",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "perspective",
+            "required": false,
+            "schema": {
+              "default": "both",
+              "title": "Perspective",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "title": "Depth",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lineage"
+      }
+    },
+    "/api/metahub/quality/rules": {
+      "get": {
+        "description": "Qualitätsregeln auflisten.",
+        "operationId": "quality_rules_api_metahub_quality_rules_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityRulesResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Quality Rules"
+      }
+    },
+    "/api/metahub/quality/run": {
+      "post": {
+        "description": "Qualitätsprüfung ausführen.",
+        "operationId": "quality_run_api_metahub_quality_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityRunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Quality Run"
+      }
+    },
+    "/api/metahub/quality/summary": {
+      "get": {
+        "description": "Qualitäts-Kennzahlen (D-255).",
+        "operationId": "quality_summary_api_metahub_quality_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualitySummaryResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Quality Summary"
+      }
+    },
+    "/api/metahub/relationships": {
+      "get": {
+        "description": "Beziehungen eines Objekts (D-255).",
+        "operationId": "relationships_api_metahub_relationships_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "object_id",
+            "required": true,
+            "schema": {
+              "title": "Object Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "required": false,
+            "schema": {
+              "default": "both",
+              "title": "Direction",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rel_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rel Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelationshipsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Relationships"
+      },
+      "post": {
+        "description": "Beziehung anlegen.",
+        "operationId": "create_relationship_api_metahub_relationships_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Relationship"
       }
     },
     "/api/ops": {

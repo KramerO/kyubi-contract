@@ -56,6 +56,14 @@ export interface CatalogOutput {
   optional: boolean;
 }
 
+export interface CatalogResult {
+  facets: Record<string, Record<string, unknown>[]>;
+  items: Record<string, unknown>[];
+  limit: number;
+  offset: number;
+  total: number;
+}
+
 export interface ChangesetResult {
   applied: boolean;
   diagnostics?: Diagnostic[];
@@ -71,6 +79,16 @@ export interface ChatRequest {
   session?: string;
 }
 
+export interface ClassificationResult {
+  level: string;
+  object_id: string;
+}
+
+export interface ClassificationsResult {
+  classifications: Record<string, unknown>[];
+  object_id: string;
+}
+
 export interface ComponentLogs {
   component: string;
   instances: InstanceLogs[];
@@ -79,6 +97,13 @@ export interface ComponentLogs {
 export interface Connect {
   ca?: string | null;
   url: string;
+}
+
+export interface ConsistencyResult {
+  issues: Record<string, unknown>[];
+  orphan_count: number;
+  total_issues: number;
+  total_nodes: number;
 }
 
 export interface DbtExportResult {
@@ -141,6 +166,32 @@ export interface FilesListing {
   parent: string | null;
 }
 
+export interface GlossarySearchResult {
+  terms: Record<string, unknown>[];
+}
+
+export interface GlossaryTermResult {
+  term: Record<string, unknown>;
+}
+
+export interface GlossaryTreeResult {
+  tree: Record<string, unknown>[] | Record<string, unknown>;
+}
+
+export interface GovernanceSummaryResult {
+  by_status: Record<string, number>;
+  terms_with_owner: number;
+  terms_with_steward: number;
+  total_terms: number;
+  transitions: Record<string, string[]>;
+}
+
+export interface GovernanceTransitionResult {
+  new_status: string;
+  object_id: string;
+  old_status: string;
+}
+
 export interface GraphEdge {
   checkpoint: boolean;
   descending?: boolean | null;
@@ -184,6 +235,18 @@ export interface GraphNode {
   type: string;
 }
 
+export interface GraphResult {
+  depth: number;
+  direction: string;
+  lineage: Record<string, unknown>[];
+  lineage_count: number;
+  node_count: number;
+  nodes: Record<string, unknown>[];
+  relationship_count: number;
+  relationships: Record<string, unknown>[];
+  start: string;
+}
+
 export interface GraphView {
   breadcrumb: Breadcrumb[];
   description: string | null;
@@ -210,6 +273,21 @@ export interface Health {
   ok: boolean;
   project: string;
   version: string;
+}
+
+export interface IdResult {
+  id: string;
+}
+
+export interface ImpactResult {
+  affected: Record<string, unknown>;
+  depth: number;
+  direct: Record<string, unknown>;
+  impact: Record<string, unknown>;
+  semantic_impacts: Record<string, unknown>[];
+  source: string;
+  summary: string;
+  transitive: Record<string, unknown>;
 }
 
 export interface InstanceDetail {
@@ -308,6 +386,20 @@ export interface LicenseInfo {
   problem?: string | null;
   state?: string | null;
   valid: boolean;
+}
+
+export interface LineageResult {
+  business?: Record<string, unknown> | null;
+  business_context?: Record<string, unknown> | null;
+  direction: string;
+  field?: string | null;
+  lineage?: Record<string, unknown>[] | null;
+  link_count?: number | null;
+  node_count?: number | null;
+  node_id?: string | null;
+  nodes?: Record<string, unknown>[] | null;
+  perspective: string;
+  technical?: Record<string, unknown> | null;
 }
 
 export interface Login {
@@ -475,6 +567,29 @@ export interface Push {
   message?: string;
   paths?: string[] | null;
   release?: boolean;
+}
+
+export interface QualityRulesResult {
+  rules: Record<string, unknown>[];
+}
+
+export interface QualityRunResult {
+  assessments: Record<string, unknown>[];
+  summary: Record<string, unknown>;
+}
+
+export interface QualitySummaryResult {
+  by_category: Record<string, unknown>;
+  failed: number;
+  indicators: Record<string, unknown>;
+  passed: number;
+  score: number;
+  total_checks: number;
+}
+
+export interface RelationshipsResult {
+  object_id: string;
+  relationships: Record<string, unknown>[];
 }
 
 export interface RemoteConnected {
