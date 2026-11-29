@@ -1,21 +1,6 @@
 // GENERIERT aus packages/kyubi-server/contract/openapi.hub.json – nicht von Hand ändern.
 // Neu erzeugen: uv run python -m kyubi_server.contract --ts
 
-export interface ApiVersion {
-  capabilities: Capabilities;
-  major: number;
-  minor: number;
-  patch: number;
-  prerelease: string | null;
-  version: string;
-}
-
-export interface Capabilities {
-  apps: string[];
-  components: string[];
-  operations: string[];
-}
-
 export interface CentralProjectRow {
   head: number;
   local: boolean;
@@ -149,4 +134,12 @@ export interface ValidationError {
   loc: (string | number)[];
   msg: string;
   type: string;
+}
+
+export interface VersionInfo {
+  api_major: number;
+  api_minor: number;
+  apps: string[];
+  capabilities: string[];
+  version: string;
 }
