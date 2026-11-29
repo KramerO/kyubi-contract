@@ -12,15 +12,6 @@ export interface AiStatus {
   online: boolean;
 }
 
-export interface ApiVersion {
-  capabilities: Capabilities;
-  major: number;
-  minor: number;
-  patch: number;
-  prerelease: string | null;
-  version: string;
-}
-
 export interface AttemptRow {
   attempt: number;
   ended_at: string | null;
@@ -40,12 +31,6 @@ export interface CanvasNote {
   id: string;
   position: number[];
   text: string;
-}
-
-export interface Capabilities {
-  apps: string[];
-  components: string[];
-  operations: string[];
 }
 
 export interface CatalogEntry {
@@ -188,6 +173,7 @@ export interface GraphNode {
   inputs: NodePort[];
   label: string;
   layout: Record<string, string>[] | null;
+  origin: string;
   outputs: NodePort[];
   params: Record<string, unknown>;
   partitions: number | null;
@@ -633,6 +619,14 @@ export interface ValidationError {
   loc: (string | number)[];
   msg: string;
   type: string;
+}
+
+export interface VersionInfo {
+  api_major: number;
+  api_minor: number;
+  apps: string[];
+  capabilities: string[];
+  version: string;
 }
 
 export interface ViewerFlow {

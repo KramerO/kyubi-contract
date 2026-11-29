@@ -1,15 +1,6 @@
 // GENERIERT aus packages/kyubi-server/contract/openapi.central.json – nicht von Hand ändern.
 // Neu erzeugen: uv run python -m kyubi_server.contract --ts
 
-export interface ApiVersion {
-  capabilities: Capabilities;
-  major: number;
-  minor: number;
-  patch: number;
-  prerelease: string | null;
-  version: string;
-}
-
 export interface AuditEntryOut {
   action: string;
   actor: string;
@@ -25,12 +16,6 @@ export interface AuditLog {
 
 export interface BlobStored {
   sha: string;
-}
-
-export interface Capabilities {
-  apps: string[];
-  components: string[];
-  operations: string[];
 }
 
 export interface CentralHealth {
@@ -248,6 +233,14 @@ export interface ValidationError {
   loc: (string | number)[];
   msg: string;
   type: string;
+}
+
+export interface VersionInfo {
+  api_major: number;
+  api_minor: number;
+  apps: string[];
+  capabilities: string[];
+  version: string;
 }
 
 export interface VersionOut {
