@@ -667,6 +667,7 @@
   "Kleinbuchstaben, Ziffern und _, z. B. neue_kunden": "Lowercase letters, digits and _, e.g. new_customers",
   "Kleinbuchstaben/Ziffern/'_' mit Endung .py, nicht wie rec, dates, strings …": "Lowercase letters/digits/'_' ending in .py, not like rec, dates, strings …",
   "Kleinbuchstaben/Ziffern/'_', nicht wie rec, params, dates … und nicht mit 'rule_' oder '_' beginnend": "Lowercase letters/digits/'_', not like rec, params, dates … and not starting with 'rule_' or '_'",
+  "Knoten '{}' nicht gefunden": "Node '{}' not found",
   "Knoten '{}' nicht im KyubiMetaDataWarehouse": "Node '{}' is not in KyubiMetaDataWarehouse",
   "Kommentar im Ergebnis von Hand nachtragen – der Inhalt ist vollständig übernommen, nur dieser Kommentar passte an keine Stelle mehr": "Add the comment back by hand – the content was merged completely, only this comment no longer fit anywhere",
   "Kommentare im Ergebnis von Hand nachtragen; bis WP-KR-2b bleibt beim Abgleich je Schlüssel nur der Inhalt erhalten": "Add the comments back by hand; until WP-KR-2b a per-key merge keeps only the content",
